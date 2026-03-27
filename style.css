@@ -1,0 +1,47 @@
+/* ============================================================
+   BRICK BREAKER — Global Styles (Jungle Theme)
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(ellipse at 50% 30%, #0d2b18 0%, #05190e 60%, #020a06 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Ambient glow blobs */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  width: 600px; height: 600px;
+  background: rgba(34, 197, 94, 0.15); /* Leaf green */
+  top: -150px; left: -150px;
+}
+body::after {
+  width: 500px; height: 500px;
+  background: rgba(251, 191, 36, 0.12); /* Amber sunlight */
+  bottom: -100px; right: -100px;
+}
+
+#pongCanvas {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.2),
+    0 0 60px rgba(34, 197, 94, 0.20),
+    0 0 140px rgba(234, 179, 8, 0.10),
+    0 32px 80px rgba(0, 0, 0, 0.85);
+  background: #05140a; /* Fallback */
+}

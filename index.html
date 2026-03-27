@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brick Breaker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-black overflow-hidden relative">
+
+    <canvas id="pongCanvas" width="1456" height="728" class="shadow-2xl rounded-md"></canvas>
+
+    <!-- HTML Profile Editor Overlay -->
+    <div id="profileEditor" class="hidden absolute inset-0 flex items-center justify-center bg-[#05140a]/80 backdrop-blur-sm z-50">
+        <div class="bg-[#0f172a] border-2 border-[#06b6d4] p-8 rounded-2xl w-[420px] text-[#e0e7ff] shadow-[0_0_40px_rgba(6,182,212,0.3)] pointer-events-auto">
+            <h2 class="text-2xl font-bold text-[#fcd34d] mb-6 text-center">EDIT PROFILE</h2>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-[#38bdf8]">Username</label>
+                    <input type="text" id="profUsername" class="w-full bg-[#1e293b] border-b-2 border-[#4ade80] px-3 py-2 outline-none focus:bg-[#334155] rounded text-white" maxlength="15">
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-1/3">
+                        <label class="block text-sm font-semibold mb-1 text-[#38bdf8]">Age</label>
+                        <input type="number" id="profAge" class="w-full bg-[#1e293b] border-b-2 border-[#4ade80] px-3 py-2 outline-none focus:bg-[#334155] rounded text-white" min="1" max="120">
+                    </div>
+                    <div class="w-2/3">
+                        <label class="block text-sm font-semibold mb-1 text-[#38bdf8]">DOB (e.g. 10 10 2004)</label>
+                        <input type="text" id="profDOB" placeholder="DD MM YYYY" class="w-full bg-[#1e293b] border-b-2 border-[#4ade80] px-3 py-2 outline-none focus:bg-[#334155] rounded text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-[#38bdf8]">Gender</label>
+                    <select id="profGender" class="w-full bg-[#1e293b] border-b-2 border-[#4ade80] px-3 py-2 outline-none focus:bg-[#334155] rounded text-white">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-[#38bdf8]">Country</label>
+                    <input type="text" id="profCountry" class="w-full bg-[#1e293b] border-b-2 border-[#4ade80] px-3 py-2 outline-none focus:bg-[#334155] rounded text-white" maxlength="20">
+                </div>
+            </div>
+
+            <div class="flex justify-between mt-8">
+                <button id="profCancelBtn" class="px-6 py-2 rounded bg-[#b91c1c] hover:bg-[#ef4444] font-bold shadow transition-colors text-white">CANCEL</button>
+                <button id="profSaveBtn" class="px-6 py-2 rounded bg-[#0e7490] hover:bg-[#06b6d4] font-bold shadow transition-colors text-white">SAVE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio System -->
+    <script src="audio.js"></script>
+    <!-- Game Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
